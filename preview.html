@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Ujian Madrasah</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn {
+    margin-top: 10px;
+    padding: 12px;
+    width: 90%;
+    border: none;
+    border-radius: 10px;
+    background: #00c853;
+    color: white;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 120px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>CBT UJIAN MADRASAH</h2>
+    <p>MTs Nurul Huda Pagedongan</p>
+
+    <div class="card">
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+        <button class="btn" onclick="mulai()">Mulai Ujian</button>
+    </div>
+
+    <div class="card">
+        <p>07.30 — 09.00</p>
+        <button class="btn" onclick="bukaSoal('https://forms.gle/iQRBJXoazVSgRqS6A')">PJOK</button>
+
+        <p>09.30 — 11.00</p>
+        <button class="btn" onclick="bukaSoal('https://forms.gle/Rb9oMzeXGKCCq1rZ9')">ASWAJA</button>
+    </div>
+
+    <div class="logo">
+        <img src="logo.png">
+    </div>
+</div>
+
+<script>
+let pelanggaran = 0;
+
+// FULLSCREEN
+function mulai() {
+    let nama = document.getElementById("nama").value;
+    if(nama === "") {
+        alert("Isi nama dulu!");
+        return;
+    }
+
+    document.documentElement.requestFullscreen();
+    alert("Mode CBT aktif! Dilarang pindah tab.");
+}
+
+// BUKA SOAL
+function bukaSoal(link) {
+    window.location.href = link;
+}
+
+// DETEKSI PINDAH TAB
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+        pelanggaran++;
+        alert("⚠️ DILARANG PINDAH TAB!\nPelanggaran: " + pelanggaran);
+
+        if (pelanggaran >= 3) {
+            alert("ANDA TERDETEKSI CURANG!");
+            window.location.href = "about:blank";
+        }
+    }
+});
+
+// DETEKSI KELUAR FULLSCREEN
+document.addEventListener("fullscreenchange", function() {
+    if (!document.fullscreenElement) {
+        alert("⚠️ Jangan keluar dari mode fullscreen!");
+        document.documentElement.requestFullscreen();
+    }
+});
+
+// BLOK KLIK KANAN
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// BLOK COPY
+document.addEventListener("copy", e => e.preventDefault());
+
+// BLOK SHORTCUT
+document.onkeydown = function(e) {
+    if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.key === "u") ||
+        (e.ctrlKey && e.key === "c") ||
+        (e.ctrlKey && e.key === "v") ||
+        (e.altKey && e.key === "Tab")
+    ) {
+        return false;
+    }
+};
+</script>
+
+</body>
+</html>
